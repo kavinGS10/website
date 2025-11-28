@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PriceDropper – Smart Discount Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0d1117;
+            color: #e6edf3;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: #161b22;
+            padding: 30px;
+            border-radius: 12px;
+            width: 380px;
+            box-shadow: 0px 0px 12px rgba(255,255,255,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 5px;
+            color: #58a6ff;
+        }
+
+        .tagline {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #8b949e;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 12px;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border-radius: 8px;
+            border: 1px solid #30363d;
+            background: #0d1117;
+            color: #e6edf3;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+        }
+
+        .calc-btn {
+            background: #238636;
+            color: white;
+        }
+
+        .calc-btn:hover {
+            background: #2ea043;
+        }
+
+        .reset-btn {
+            background: #da3633;
+            color: white;
+        }
+
+        .reset-btn:hover {
+            background: #f85149;
+        }
+
+        .output-box {
+            background: #0d1117;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 10px;
+            border: 1px solid #30363d;
+        }
+
+        .output-box p {
+            margin: 8px 0;
+            font-size: 16px;
+            color: #e6edf3;
+        }
+
+        .thankyou {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 18px;
+            color: #58a6ff;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>PriceDropper</h1>
+    <p class="tagline">Smart Discount Calculator</p>
+
+    <label>Original Price (₹):</label>
+    <input type="text" id="price" placeholder="Enter price">
+
+    <label>Discount (%) :</label>
+    <input type="text" id="discount" placeholder="Enter discount">
+
+    <button class="calc-btn" onclick="calculateDiscount()">Calculate</button>
+    <button class="reset-btn" onclick="resetFields()">Reset</button>
+
+    <div id="output" class="output-box" style="display:none;">
+        <p id="op1"></p>
+        <p id="op2"></p>
+        <p id="op3"></p>
+        <p id="op4"></p>
+        <p id="thanks" class="thankyou"></p>
+    </div>
+</div>
+
+<script>
+    function calculateDiscount() {
+        let price = document.getElementById("price").value;
+        let discount = document.getElementById("discount").value;
+
+        // Basic empty validation
+        if (price.trim() === "" || discount.trim() === "") {
+            alert("Please enter both price and discount!");
+            return;
+        }
+
+        // Number validation
+        if (isNaN(price) || isNaN(discount)) {
+            alert("Only numeric values are allowed!");
+            return;
+        }
+
+        price = parseFloat(price);
+        discount = parseFloat(discount);
+
+        // Negative number validation
+        if (price < 0 || discount < 0) {
+            alert("Negative values are not allowed!");
+            return;
+        }
+
+        // Price must be below 100 crores
+        if (price >= 10000000000) {
+            alert("Original price must be less than ₹100 crores!");
+            return;
+        }
+
+        // Discount should not exceed 100%
+        if (discount > 100) {
+            alert("Discount cannot exceed 100%!");
+            return;
+        }
+
+        // Calculation
+        let savedAmount = price * (discount / 100);
+        let finalPrice = price - savedAmount;
+
+        // Show results
+        document.getElementById("output").style.display = "block";
+        document.getElementById("op1").innerText = "Original Price: ₹" + price.toFixed(2);
+        document.getElementById("op2").innerText = "Discount Applied: " + discount + "%";
+        document.getElementById("op3").innerText = "Final Discounted Price: ₹" + finalPrice.toFixed(2);
+        document.getElementById("op4").innerText = "You Saved: ₹" + savedAmount.toFixed(2);
+        document.getElementById("thanks").innerText = "Thank you for shopping!";
+    }
+
+    function resetFields() {
+        document.getElementById("price").value = "";
+        document.getElementById("discount").value = "";
+        document.getElementById("output").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
